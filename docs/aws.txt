@@ -1,0 +1,178 @@
+AWS CLOUD AND DEVOPS KNOWLEDGE BASE
+
+AWS stands for Amazon Web Services. AWS is a cloud computing platform that provides computing, storage, networking, database, monitoring, and automation services.
+
+EC2 - ELASTIC COMPUTE CLOUD
+
+Amazon EC2 provides virtual servers in the AWS cloud.
+
+Common EC2 troubleshooting steps:
+
+1. Check the EC2 instance state.
+2. Verify the EC2 status checks.
+3. Check the security group inbound and outbound rules.
+4. Verify the network ACL rules.
+5. Check the route table.
+6. Verify the internet gateway configuration.
+7. Check CPU and memory usage.
+8. Review application and system logs.
+
+If SSH connection to EC2 fails:
+
+1. Verify that the instance is running.
+2. Check that TCP port 22 is allowed in the security group.
+3. Verify the correct public IP address.
+4. Check the SSH private key.
+5. Verify private key file permissions.
+6. Confirm the correct username. Ubuntu instances commonly use ubuntu and Amazon Linux instances commonly use ec2-user.
+7. Verify that the subnet has a route to an internet gateway when public connectivity is required.
+
+S3 - SIMPLE STORAGE SERVICE
+
+Amazon S3 is an object storage service used to store files, images, logs, backups, and static website content.
+
+Common S3 issues:
+AccessDenied errors can occur because of incorrect IAM permissions, bucket policies, object ownership settings, or public access block settings.
+
+S3 troubleshooting steps:
+
+1. Check the IAM user or IAM role permissions.
+2. Review the S3 bucket policy.
+3. Check S3 Block Public Access settings.
+4. Verify the bucket name and object key.
+5. Check encryption permissions.
+6. Review CloudTrail events for API activity.
+
+IAM - IDENTITY AND ACCESS MANAGEMENT
+
+AWS IAM controls authentication and authorization for AWS resources.
+
+IAM components:
+User - Represents a person or application identity.
+Group - Collection of IAM users.
+Role - Temporary AWS identity that can be assumed.
+Policy - JSON document that defines permissions.
+
+IAM best practices:
+
+1. Follow the principle of least privilege.
+2. Use IAM roles instead of storing long-term credentials.
+3. Enable multi-factor authentication where appropriate.
+4. Rotate access keys when long-term credentials are required.
+5. Do not store AWS access keys in source code.
+6. Review unused permissions and credentials.
+
+VPC - VIRTUAL PRIVATE CLOUD
+
+Amazon VPC provides an isolated virtual network in AWS.
+
+VPC components:
+VPC
+Public subnet
+Private subnet
+Route table
+Internet gateway
+NAT gateway
+Security group
+Network ACL
+
+Public subnet:
+A subnet is commonly considered public when its route table has a route to an internet gateway and the resource has suitable public addressing and security configuration.
+
+Private subnet:
+A private subnet does not provide direct inbound internet connectivity to resources through an internet gateway.
+
+Security Group:
+A stateful virtual firewall attached to supported AWS resources.
+
+Network ACL:
+A stateless network traffic filter applied at the subnet level.
+
+LAMBDA
+
+AWS Lambda is a serverless compute service that runs code in response to events.
+
+Common Lambda issues:
+Timeout
+Memory limitations
+IAM permission errors
+Dependency errors
+Incorrect environment variables
+VPC connectivity problems
+
+Lambda troubleshooting:
+
+1. Check CloudWatch Logs.
+2. Verify the execution role.
+3. Review timeout and memory configuration.
+4. Check environment variables.
+5. Verify event trigger configuration.
+6. Check network connectivity when Lambda runs inside a VPC.
+
+CLOUDWATCH
+
+Amazon CloudWatch is a monitoring and observability service.
+
+CloudWatch can monitor:
+Metrics
+Logs
+Alarms
+Application signals
+AWS resource performance
+
+Common troubleshooting process:
+
+1. Identify the affected AWS resource.
+2. Check CloudWatch metrics.
+3. Review CloudWatch Logs.
+4. Check recent deployment or configuration changes.
+5. Review IAM permissions.
+6. Verify network configuration.
+7. Use CloudTrail to investigate AWS API activity when required.
+
+AUTO SCALING
+
+Amazon EC2 Auto Scaling automatically adjusts the number of EC2 instances according to configured policies and demand.
+
+Important components:
+Auto Scaling group
+Launch template
+Scaling policy
+Minimum capacity
+Maximum capacity
+Desired capacity
+
+ELASTIC LOAD BALANCING
+
+Elastic Load Balancing distributes incoming traffic across registered targets.
+
+If a target is unhealthy:
+
+1. Check the target group health status.
+2. Verify the health check path and port.
+3. Check the application process.
+4. Check security group rules.
+5. Verify network connectivity.
+6. Review application logs.
+
+RDS
+
+Amazon RDS is a managed relational database service.
+
+Common RDS connection issues:
+Incorrect endpoint
+Incorrect port
+Security group restrictions
+Invalid database credentials
+Private network connectivity issues
+Database unavailable
+
+RDS troubleshooting:
+
+1. Check the RDS instance status.
+2. Verify the database endpoint.
+3. Verify the database port.
+4. Review security group rules.
+5. Check database credentials.
+6. Verify VPC and subnet connectivity.
+7. Review database logs and monitoring metrics.

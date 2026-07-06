@@ -1,0 +1,512 @@
+KUBERNETES DEVOPS KNOWLEDGE BASE
+
+Kubernetes is an open-source container orchestration platform used to deploy, manage, scale, and automate containerized applications.
+
+KUBERNETES CLUSTER
+
+A Kubernetes cluster contains a control plane and worker nodes.
+
+CONTROL PLANE
+
+The control plane manages the Kubernetes cluster.
+
+Main control plane components:
+
+API SERVER
+The Kubernetes API server receives and processes API requests.
+
+ETCD
+etcd is a distributed key-value store that stores Kubernetes cluster configuration and state.
+
+SCHEDULER
+The Kubernetes scheduler selects a suitable node for newly created Pods.
+
+CONTROLLER MANAGER
+The controller manager runs controllers that monitor cluster state and work toward the desired state.
+
+WORKER NODE
+
+A worker node runs application workloads.
+
+Main worker node components:
+
+KUBELET
+The kubelet runs on each node and ensures that Pods and containers are running according to Pod specifications.
+
+KUBE-PROXY
+kube-proxy helps implement network communication for Kubernetes Services.
+
+CONTAINER RUNTIME
+The container runtime runs containers.
+
+Examples include:
+containerd
+CRI-O
+
+POD
+
+A Pod is the smallest deployable unit in Kubernetes.
+
+A Pod can contain one or more containers.
+
+Useful commands:
+
+kubectl get pods
+
+kubectl get pods -o wide
+
+kubectl describe pod POD_NAME
+
+kubectl logs POD_NAME
+
+kubectl logs -f POD_NAME
+
+kubectl delete pod POD_NAME
+
+DEPLOYMENT
+
+A Deployment manages application Pods and ReplicaSets.
+
+Deployments support:
+Application updates
+Scaling
+Rollouts
+Rollbacks
+
+Useful commands:
+
+kubectl get deployments
+
+kubectl describe deployment DEPLOYMENT_NAME
+
+kubectl scale deployment DEPLOYMENT_NAME --replicas=3
+
+kubectl rollout status deployment/DEPLOYMENT_NAME
+
+kubectl rollout history deployment/DEPLOYMENT_NAME
+
+kubectl rollout undo deployment/DEPLOYMENT_NAME
+
+REPLICASET
+
+A ReplicaSet maintains the desired number of Pod replicas.
+
+ReplicaSets are commonly managed by Deployments.
+
+SERVICE
+
+A Kubernetes Service provides a stable network endpoint for a set of Pods.
+
+Common Service types:
+
+CLUSTERIP
+Exposes the Service inside the Kubernetes cluster.
+
+NODEPORT
+Exposes the Service on a port of each node.
+
+LOADBALANCER
+Requests an external load balancer when supported by the environment or cloud provider.
+
+Useful commands:
+
+kubectl get services
+
+kubectl describe service SERVICE_NAME
+
+NAMESPACE
+
+Namespaces provide logical separation of Kubernetes resources.
+
+Useful commands:
+
+kubectl get namespaces
+
+kubectl get pods -n NAMESPACE_NAME
+
+kubectl create namespace dev
+
+CONFIGMAP
+
+A ConfigMap stores non-sensitive application configuration.
+
+Useful command:
+
+kubectl get configmaps
+
+SECRET
+
+A Kubernetes Secret stores sensitive configuration data.
+
+Secrets should be protected using proper RBAC, encryption, and secret-management practices.
+
+Do not commit secret values to Git repositories.
+
+Useful command:
+
+kubectl get secrets
+
+KUBERNETES YAML
+
+Kubernetes resources are commonly defined using YAML manifests.
+
+Example Pod manifest:
+
+apiVersion: v1
+kind: Pod
+metadata:
+name: nginx-pod
+spec:
+containers:
+- name: nginx
+image: nginx:latest
+ports:
+- containerPort: 80
+
+Apply YAML:
+
+kubectl apply -f pod.yaml
+
+Delete resources defined in YAML:
+
+kubectl delete -f pod.yaml
+
+CRASHLOOPBACKOFF
+
+CrashLoopBackOff indicates that a container repeatedly starts, crashes, and Kubernetes delays restarting it.
+
+Possible causes:
+
+Application error
+Incorrect command or arguments
+Missing environment variables
+Incorrect configuration
+Dependency failure
+Insufficient memory
+Failed health checks
+Permission problems
+
+Troubleshooting commands:
+
+kubectl get pods
+
+kubectl describe pod POD_NAME
+
+kubectl logs POD_NAME
+
+kubectl logs POD_NAME --previous
+
+Troubleshooting process:
+
+1. Check the Pod status.
+2. Describe the Pod.
+3. Review Kubernetes events.
+4. Check current container logs.
+5. Check previous container logs.
+6. Verify environment variables.
+7. Check ConfigMaps and Secrets.
+8. Review container command and arguments.
+9. Check resource limits.
+10. Verify application dependencies.
+
+IMAGEPULLBACKOFF
+
+ImagePullBackOff occurs when Kubernetes cannot pull a container image.
+
+Possible causes:
+
+Incorrect image name
+Incorrect image tag
+Private registry authentication failure
+Registry unavailable
+Network or DNS issue
+
+Troubleshooting:
+
+kubectl describe pod POD_NAME
+
+Check the Events section.
+
+Verify the image name and tag.
+
+Check imagePullSecrets for private registries.
+
+PENDING POD
+
+A Pod remains Pending when Kubernetes cannot schedule or start it.
+
+Possible causes:
+
+Insufficient CPU
+Insufficient memory
+Node selector mismatch
+Affinity rules
+Taints and tolerations
+Persistent volume issues
+
+Troubleshooting:
+
+kubectl describe pod POD_NAME
+
+kubectl get nodes
+
+kubectl describe node NODE_NAME
+
+Check Pod events and scheduler messages.
+
+OOMKILLED
+
+OOMKilled means a container was terminated because it exceeded available memory or its configured memory limit.
+
+Troubleshooting:
+
+kubectl describe pod POD_NAME
+
+kubectl top pod POD_NAME
+
+Check resource requests and limits.
+
+Example:
+
+resources:
+requests:
+memory: "128Mi"
+cpu: "100m"
+limits:
+memory: "256Mi"
+cpu: "500m"
+
+Increase memory only after investigating actual application memory usage.
+
+KUBERNETES LOGGING
+
+View Pod logs:
+
+kubectl logs POD_NAME
+
+Follow logs:
+
+kubectl logs -f POD_NAME
+
+Previous container logs:
+
+kubectl logs POD_NAME --previous
+
+Specific container:
+
+kubectl logs POD_NAME -c CONTAINER_NAME
+
+KUBERNETES EVENTS
+
+Events help identify scheduling, image, volume, and container issues.
+
+Commands:
+
+kubectl get events
+
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+kubectl describe pod POD_NAME
+
+NODE TROUBLESHOOTING
+
+Check nodes:
+
+kubectl get nodes
+
+Detailed node information:
+
+kubectl describe node NODE_NAME
+
+Common node problems:
+
+NotReady status
+Memory pressure
+Disk pressure
+PID pressure
+Network issues
+Kubelet problems
+
+Troubleshooting process:
+
+1. Check node status.
+2. Describe the node.
+3. Review node conditions.
+4. Check kubelet status and logs on the node.
+5. Check CPU and memory usage.
+6. Check disk space.
+7. Verify container runtime status.
+8. Check cluster networking.
+
+KUBERNETES NETWORK TROUBLESHOOTING
+
+Possible problems:
+
+Service cannot reach Pods
+DNS failure
+Incorrect Service selector
+Incorrect ports
+Network policy restrictions
+Container network interface issues
+
+Troubleshooting commands:
+
+kubectl get pods -o wide
+
+kubectl get services
+
+kubectl describe service SERVICE_NAME
+
+kubectl get endpoints
+
+kubectl get endpointslices
+
+kubectl exec -it POD_NAME -- sh
+
+Inside a suitable troubleshooting container, network tests may include:
+
+nslookup SERVICE_NAME
+
+curl SERVICE_NAME:PORT
+
+Check whether the Service selector matches Pod labels.
+
+LABELS AND SELECTORS
+
+Labels identify Kubernetes resources.
+
+Example:
+
+metadata:
+labels:
+app: nginx
+
+A Service selector can target Pods:
+
+selector:
+app: nginx
+
+If labels and selectors do not match, the Service may have no application endpoints.
+
+LIVENESS PROBE
+
+A liveness probe checks whether a container should be restarted.
+
+Example:
+
+livenessProbe:
+httpGet:
+path: /health
+port: 8080
+initialDelaySeconds: 10
+periodSeconds: 5
+
+READINESS PROBE
+
+A readiness probe checks whether a Pod is ready to receive traffic.
+
+Example:
+
+readinessProbe:
+httpGet:
+path: /ready
+port: 8080
+initialDelaySeconds: 5
+periodSeconds: 5
+
+STARTUP PROBE
+
+A startup probe helps Kubernetes handle applications that require a long startup time.
+
+RBAC
+
+Role-Based Access Control manages authorization in Kubernetes.
+
+Important RBAC resources:
+
+Role
+ClusterRole
+RoleBinding
+ClusterRoleBinding
+
+RBAC troubleshooting:
+
+kubectl auth can-i get pods
+
+kubectl auth can-i create deployments
+
+Example:
+
+kubectl auth can-i get pods --namespace default
+
+HELM
+
+Helm is a package manager for Kubernetes.
+
+Important commands:
+
+helm version
+
+helm repo list
+
+helm list
+
+helm install RELEASE_NAME CHART
+
+helm upgrade RELEASE_NAME CHART
+
+helm uninstall RELEASE_NAME
+
+KUBERNETES TROUBLESHOOTING PROCESS
+
+When a Kubernetes problem occurs:
+
+1. Identify the affected namespace.
+2. Run kubectl get pods.
+3. Check Pod status.
+4. Run kubectl describe pod.
+5. Review the Events section.
+6. Check container logs.
+7. Check previous container logs when containers restart.
+8. Verify image configuration.
+9. Check ConfigMaps and Secrets.
+10. Check resource requests and limits.
+11. Verify Service selectors and endpoints.
+12. Check node health.
+13. Check DNS and network connectivity.
+14. Review RBAC permissions.
+15. Review recent deployment or configuration changes.
+
+KUBERNETES BEST PRACTICES
+
+Use namespaces to organize workloads.
+
+Define CPU and memory requests and limits.
+
+Use readiness, liveness, and startup probes appropriately.
+
+Use RBAC and follow least privilege.
+
+Do not store secrets in source code.
+
+Use Deployments for stateless applications.
+
+Use StatefulSets when stable identity and persistent state are required.
+
+Use ConfigMaps for non-sensitive configuration.
+
+Protect Kubernetes Secrets.
+
+Use version-controlled YAML manifests or Infrastructure as Code.
+
+Monitor cluster and application health.
+
+Review Kubernetes events and logs during troubleshooting.
+
+Use supported Kubernetes versions and plan upgrades carefully.
+
+Use image tags and image-management practices that support reliable deployments.
+
+Scan container images for vulnerabilities.
+
+Back up important cluster data and etcd according to the cluster architecture.

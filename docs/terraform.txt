@@ -1,0 +1,148 @@
+TERRAFORM DEVOPS KNOWLEDGE BASE
+
+Terraform is an Infrastructure as Code tool created by HashiCorp. It allows engineers to define and manage infrastructure using configuration files.
+
+IMPORTANT TERRAFORM COMMANDS
+
+terraform init
+Initializes a Terraform working directory and downloads required providers and modules.
+
+terraform fmt
+Formats Terraform configuration files.
+
+terraform validate
+Checks whether the Terraform configuration is syntactically valid and internally consistent.
+
+terraform plan
+Creates an execution plan and shows proposed infrastructure changes.
+
+terraform apply
+Applies the planned infrastructure changes.
+
+terraform destroy
+Destroys resources managed by the current Terraform configuration.
+
+terraform show
+Displays Terraform state or plan information.
+
+terraform output
+Displays output values.
+
+terraform state list
+Lists resources stored in Terraform state.
+
+TERRAFORM FILES
+
+main.tf
+Contains primary infrastructure resource definitions.
+
+variables.tf
+Contains input variable definitions.
+
+outputs.tf
+Contains output definitions.
+
+providers.tf
+Contains provider configuration.
+
+terraform.tfvars
+Provides values for input variables.
+
+TERRAFORM STATE
+
+Terraform state tracks the relationship between Terraform configuration and managed infrastructure.
+
+The default local state file is commonly:
+terraform.tfstate
+
+Do not manually modify the Terraform state file unless you fully understand the consequences.
+
+REMOTE STATE
+
+Remote state stores Terraform state in a shared remote backend.
+
+For AWS environments, an S3 backend can be used for remote state storage.
+
+Benefits:
+Team collaboration
+Centralized state storage
+Reduced risk of local state loss
+
+State locking should be configured using a backend mechanism supported by the Terraform version and backend architecture being used.
+
+TERRAFORM MODULES
+
+A Terraform module is a reusable collection of Terraform configuration files.
+
+Example structure:
+
+modules/
+vpc/
+main.tf
+variables.tf
+outputs.tf
+
+Benefits:
+Code reuse
+Standardization
+Improved maintainability
+Reduced duplication
+
+COMMON TERRAFORM ERRORS
+
+Provider configuration error:
+Check provider configuration and authentication credentials.
+
+AccessDenied:
+Check AWS IAM permissions and the identity Terraform is using.
+
+Resource already exists:
+The resource may exist outside the current Terraform state. Review the infrastructure and consider Terraform import when appropriate.
+
+State lock error:
+Confirm that another Terraform operation is not running. Investigate the lock carefully before force-unlocking.
+
+Invalid variable:
+Check the variable type, value, and validation rules.
+
+Dependency errors:
+Review resource references and dependency relationships.
+
+TERRAFORM TROUBLESHOOTING PROCESS
+
+1. Run terraform fmt.
+2. Run terraform validate.
+3. Run terraform plan.
+4. Read the complete error message.
+5. Check provider authentication.
+6. Verify IAM permissions.
+7. Review variable values.
+8. Inspect Terraform state carefully.
+9. Check provider documentation.
+10. Review recent manual infrastructure changes.
+
+TERRAFORM DRIFT
+
+Terraform drift occurs when real infrastructure differs from the expected Terraform-managed configuration or state.
+
+Manual cloud changes can contribute to drift.
+
+To investigate drift:
+
+1. Refresh or plan according to the Terraform workflow and version in use.
+2. Run terraform plan.
+3. Review detected changes.
+4. Identify whether the configuration or infrastructure is correct.
+5. Apply approved changes or update the Terraform configuration.
+
+TERRAFORM BEST PRACTICES
+
+Use remote state for team environments.
+Protect state files because they may contain sensitive information.
+Use modules for reusable infrastructure.
+Run terraform fmt and terraform validate.
+Review terraform plan before apply.
+Use version control.
+Pin provider and module versions where appropriate.
+Avoid hardcoding credentials.
+Use least-privilege IAM permissions.

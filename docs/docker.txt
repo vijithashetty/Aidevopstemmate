@@ -1,0 +1,172 @@
+DOCKER DEVOPS KNOWLEDGE BASE
+
+Docker is a container platform used to package applications and their dependencies into portable containers.
+
+DOCKER IMAGE
+
+A Docker image is a read-only template used to create containers.
+
+DOCKER CONTAINER
+
+A container is a running or stopped instance created from a Docker image.
+
+IMPORTANT DOCKER COMMANDS
+
+docker version
+Displays Docker client and server version information.
+
+docker ps
+Lists running containers.
+
+docker ps -a
+Lists running and stopped containers.
+
+docker images
+Lists local Docker images.
+
+docker pull nginx
+Downloads the nginx image.
+
+docker run nginx
+Creates and starts a container from the nginx image.
+
+docker run -d nginx
+Runs the container in detached mode.
+
+docker run -d -p 8080:80 nginx
+Maps host port 8080 to container port 80.
+
+docker logs CONTAINER_NAME
+Displays container logs.
+
+docker logs -f CONTAINER_NAME
+Follows container logs.
+
+docker inspect CONTAINER_NAME
+Displays detailed container configuration.
+
+docker exec -it CONTAINER_NAME sh
+Opens an interactive shell in a running container when the shell is available.
+
+docker stop CONTAINER_NAME
+Stops a running container.
+
+docker start CONTAINER_NAME
+Starts a stopped container.
+
+docker restart CONTAINER_NAME
+Restarts a container.
+
+docker rm CONTAINER_NAME
+Removes a stopped container.
+
+docker rmi IMAGE_NAME
+Removes a Docker image.
+
+docker build -t app-name .
+Builds a Docker image using a Dockerfile in the current directory.
+
+DOCKERFILE
+
+A Dockerfile contains instructions used to build a Docker image.
+
+Example:
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+CMD ["python", "app.py"]
+
+COMMON DOCKER ISSUES
+
+Container exits immediately:
+Check container logs.
+Verify the main process.
+Check the Dockerfile CMD or ENTRYPOINT.
+Review application errors.
+
+Port is not accessible:
+Check docker ps.
+Verify port mapping.
+Check the application listening address.
+Check the host firewall.
+Check cloud security group rules when running on a cloud server.
+
+Image build failure:
+Read the failed Dockerfile layer.
+Check package installation commands.
+Verify copied file paths.
+Check dependency versions.
+Review network connectivity.
+
+Permission denied:
+Check host file permissions.
+Check mounted volume permissions.
+Review the container user configuration.
+
+Container cannot connect to another container:
+Check the Docker network.
+Verify the service or container name.
+Check application ports.
+Confirm both containers are connected to the expected network.
+
+DOCKER VOLUMES
+
+Docker volumes provide persistent container data storage.
+
+Commands:
+
+docker volume ls
+
+docker volume create app-data
+
+Benefits:
+Persistent data
+Data survives container recreation
+Easier storage management
+
+DOCKER NETWORKING
+
+Docker networking allows containers to communicate.
+
+Common network drivers:
+bridge
+host
+none
+
+Useful commands:
+
+docker network ls
+
+docker network inspect NETWORK_NAME
+
+DOCKER TROUBLESHOOTING PROCESS
+
+1. Run docker ps -a.
+2. Check docker logs.
+3. Run docker inspect.
+4. Verify port mappings.
+5. Check environment variables.
+6. Verify volume mounts.
+7. Check Docker networking.
+8. Review CPU and memory constraints.
+9. Review the Dockerfile.
+10. Rebuild the image when required.
+
+DOCKER BEST PRACTICES
+
+Use small trusted base images.
+Use .dockerignore.
+Do not store secrets inside Docker images.
+Run containers as a non-root user where practical.
+Pin dependency versions.
+Use multi-stage builds when useful.
+Scan container images for vulnerabilities.
+Keep images updated.
